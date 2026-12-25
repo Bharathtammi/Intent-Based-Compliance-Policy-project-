@@ -1,12 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Intent Based Learning</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intent-based compliance | Offline demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Cisco IOS · Policy engineering</p>
+    <h1>Intent-based compliance</h1>
+    <p>Explore deterministic configuration checks on a synthetic example, or load a sanitized text configuration.</p>
+    <a href="https://github.com/Bharathtammi/ENTC-689-Intent-Policy-Project">Full Python project and PDF workflow</a>
+  </header>
+  <section class="workspace">
+    <article>
+      <h2>Configuration input</h2>
+      <label for="config">Cisco IOS text</label>
+      <textarea id="config" rows="13" spellcheck="false"></textarea>
+      <label for="file">Load local text file</label>
+      <input id="file" type="file" accept=".txt,.cfg,.conf,text/plain">
+      <div class="actions"><button id="run">Run checks</button><button id="sample" class="secondary">Load sample</button></div>
+      <p class="note">File content stays in this browser. Do not use production credentials. Only three illustrative controls are checked.</p>
+    </article>
+    <article>
+      <h2>Check results</h2>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <div class="table-wrap"><table><thead><tr><th>Control</th><th>Status</th><th>Evidence</th></tr></thead><tbody id="results"></tbody></table></div>
+      <div class="actions"><button id="download" class="secondary" disabled>Download JSON</button></div>
+      <p id="message" role="status" class="note"></p>
+    </article>
+  </section>
+  <footer>This offline demonstration does not certify compliance or replace a qualified review. Full policy extraction and deterministic scoring are in the linked Python project.</footer>
+</main>
+</body>
 </html>

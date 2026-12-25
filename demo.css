@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;color:#18212c;background:#edf2f6}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px}
+header{margin-bottom:30px}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.2em 0;letter-spacing:-.055em}
+h2{font-size:1.3rem;margin:0 0 20px}.eyebrow{font-size:.78rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#10675d}
+a{color:#126b59}p{line-height:1.55}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+article{background:#fff;border:1px solid #cdd9e1;border-radius:12px;padding:24px;box-shadow:0 4px 12px #1623360a}
+label{display:block;font-size:.85rem;font-weight:650;margin:12px 0 6px}textarea{width:100%;background:#16212c;color:#d5f5e8;padding:14px;border:0;border-radius:8px;font:0.92rem/1.55 monospace;resize:vertical}
+button{font:inherit;font-weight:650;background:#116b5b;color:#fff;border:1px solid #116b5b;padding:11px 17px;border-radius:7px;cursor:pointer}
+button.secondary{background:#fff;color:#116b5b}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #00a894;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.note,footer{font-size:.86rem;color:#536371}
+.summary{font-weight:700;margin:0 0 15px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;border-bottom:1px solid #dce4ea;padding:13px 9px;vertical-align:top}th{color:#536371}
+.status{font-weight:800}.pass{color:#087442}.fail{color:#ba2f39}.review{color:#966000}footer{margin-top:22px}
+@media(max-width:790px){.workspace{grid-template-columns:1fr}main{padding:28px 16px}article{padding:18px}}
+@media(prefers-color-scheme:dark){:root{color:#e7edf2;background:#101a24}article{background:#172632;border-color:#344552}.eyebrow,a{color:#55d7bc}.note,footer,th{color:#a5b5c4}button.secondary{background:#182632;color:#7de2cc;border-color:#5fae9b}th,td{border-color:#3a4a56}.pass{color:#86e7ae}.fail{color:#ff9b9b}.review{color:#ffcb6b}}

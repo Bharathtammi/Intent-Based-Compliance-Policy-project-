@@ -1,117 +1,27 @@
 # Intent-Based Compliance Policy Project
 
-This project is a prototype **intent-based compliance assistant** for Cisco IOS configurations. It takes a policy or intent PDF and a Cisco IOS configuration file, extracts candidate compliance rules, normalizes them into a structured form, runs deterministic checks against the config, and generates an HTML report showing which controls pass, fail, or still need review.
+A portfolio companion to the [ENTC 689 Cisco IOS compliance assistant](https://github.com/Bharathtammi/ENTC-689-Intent-Policy-Project). The original project demonstrates policy PDF extraction, rule normalization, deterministic configuration checks and AI-assisted review of ambiguous items.
 
-The current prototype is intentionally tuned for Cisco IOS and CIS-style benchmark content. It is designed to demonstrate a practical workflow for semi-automated compliance checking rather than claim universal support for every policy framework.
+## Run the offline web demo
 
+Open `index.html` directly in a browser, or serve the directory locally:
 
-## Project Overview
+```bash
+python -m http.server 8000
+```
 
-The system uses two layers of evaluation:
+Visit `http://localhost:8000`. No service, API key or npm installation is required. Load the included sample or a sanitized configuration; the browser evaluates two illustrative global-command checks and one manual-review control, then lets you download a JSON report. It does not run the full Python engine or upload configuration content.
 
-1. **Deterministic checking**  
-   Rules that can be evaluated reliably with code are checked first using structured logic.
+```bash
+node test_demo.js
+```
 
-2. **AI-assisted review**  
-   Only unresolved or ambiguous items are sent to a second AI pass for suggested PASS / FAIL / UNSURE outcomes.
+The previous React experiment (`App.js`, `package-lock.json`, `utils.js`) is retained as historical code; it relied on an undocumented backend at localhost. The standalone demo is the supported entry point in this repository.
 
-This means AI is used as an advisory layer, while deterministic logic remains the primary decision engine.
+## Original project screenshots
 
-## What the Project Does
+![Compliance check report](Intent%20based%20results.jpg)
 
-Given two inputs:
+![Rule summary](Intent%20based%20outcomes.jpg)
 
-- A policy or intent PDF
-- A Cisco IOS configuration text file
-
-the system attempts to:
-
-- Extract candidate compliance rules from the PDF using AI
-- Normalize those extracted rules into a structured schema
-- Run deterministic compliance checks on the Cisco IOS config
-- Generate a report with PASS, FAIL, and NEEDS HUMAN REVIEW results
-- Send review-only items to a second AI stage
-- Produce a final HTML report with explainable outcomes
-
-## Demo Screenshots
-# Intent-Based Compliance Policy Project
-
-This project is a prototype **intent-based compliance assistant** for Cisco IOS configurations. It takes a policy or intent PDF and a Cisco IOS configuration file, extracts candidate compliance rules, normalizes them into a structured form, runs deterministic checks against the config, and generates an HTML report showing which controls pass, fail, or still need review.
-
-The current prototype is intentionally tuned for Cisco IOS and CIS-style benchmark content. It is designed to demonstrate a practical workflow for semi-automated compliance checking rather than claim universal support for every policy framework.
-
-## Project Overview
-
-The system uses two layers of evaluation:
-
-1. **Deterministic checking**  
-   Rules that can be evaluated reliably with code are checked first using structured logic.
-
-2. **AI-assisted review**  
-   Only unresolved or ambiguous items are sent to a second AI pass for suggested PASS / FAIL / UNSURE outcomes.
-
-This means AI is used as an advisory layer, while deterministic logic remains the primary decision engine.
-
-## What the Project Does
-
-Given two inputs:
-
-- A policy or intent PDF
-- A Cisco IOS configuration text file
-
-the system attempts to:
-
-- Extract candidate compliance rules from the PDF using AI
-- Normalize those extracted rules into a structured schema
-- Run deterministic compliance checks on the Cisco IOS config
-- Generate a report with PASS, FAIL, and NEEDS HUMAN REVIEW results
-- Send review-only items to a second AI stage
-- Produce a final HTML report with explainable outcomes
-
-## Demo Screenshots
-# Intent-Based Compliance Policy Project
-
-This project is a prototype **intent-based compliance assistant** for Cisco IOS configurations. It takes a policy or intent PDF and a Cisco IOS configuration file, extracts candidate compliance rules, normalizes them into a structured form, runs deterministic checks against the config, and generates an HTML report showing which controls pass, fail, or still need review.
-
-The current prototype is intentionally tuned for Cisco IOS and CIS-style benchmark content. It is designed to demonstrate a practical workflow for semi-automated compliance checking rather than claim universal support for every policy framework.
-
-## Project Overview
-
-The system uses two layers of evaluation:
-
-1. **Deterministic checking**  
-   Rules that can be evaluated reliably with code are checked first using structured logic.
-
-2. **AI-assisted review**  
-   Only unresolved or ambiguous items are sent to a second AI pass for suggested PASS / FAIL / UNSURE outcomes.
-
-This means AI is used as an advisory layer, while deterministic logic remains the primary decision engine.
-
-## What the Project Does
-
-Given two inputs:
-
-- A policy or intent PDF
-- A Cisco IOS configuration text file
-
-the system attempts to:
-
-- Extract candidate compliance rules from the PDF using AI
-- Normalize those extracted rules into a structured schema
-- Run deterministic compliance checks on the Cisco IOS config
-- Generate a report with PASS, FAIL, and NEEDS HUMAN REVIEW results
-- Send review-only items to a second AI stage
-- Produce a final HTML report with explainable outcomes
-
-## Demo Screenshots
-
-### Compliance Check Report
-
-![Compliance Check Report](Intent%20based%20results.jpg)
-
-### Rule Summary
-
-![Rule Summary](Intent%20based%20outcomes.jpg)
-
-
-### Compliance Check Report
+The full PDF-to-report application and installation steps are in the linked ENTC repository. This demonstration is not a certification assessment; operational controls require human evidence and review.
